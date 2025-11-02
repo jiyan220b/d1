@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click to Play Music</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 40px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    h1:hover {
+      color: #38bdf8;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="playText">🎵 Click Here to Play Music 🎶</h1>
+  <div id="status">Music is stopped.</div>
+
+  <!-- Replace this link with your own .mp3 file -->
+  <audio id="myAudio" src="love.mp3"></audio>
+
+  <script>
+    const audio = document.getElementById("myAudio");
+    const text = document.getElementById("playText");
+    const status = document.getElementById("status");
+    let isPlaying = false;
+
+    text.addEventListener("click", () => {
+      if (!isPlaying) {
+        audio.play();
+        isPlaying = true;
+        status.textContent = "🎶 Music is playing...";
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        isPlaying = false;
+        status.textContent = "⏹ Music is stopped.";
+      }
+    });
+  </script>
+
+</body>
+</html>
